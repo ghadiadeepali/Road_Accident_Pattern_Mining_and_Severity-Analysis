@@ -1,0 +1,49 @@
+1. The Analytical/Supervised ML Approach (df_merged)
+What it looks like: A flat table containing a mix of continuous numbers, counts, and floats (e.g., mean_driver_age = 34.5, vehicle_records = 3).
+
+How it handles multi-row tables: Summarizes vehicles and casualties into statistical aggregates and counts.
+
+Best used for: Supervised machine learning models like Random Forest, XGBoost, or Linear Regression, which rely on numerical math and averages.
+
+2. The Association Rule Mining Approach (basket)
+What it looks like: A wide, flat boolean matrix (True/False) where every possible attribute, category, and flag becomes its own individual column.
+
+How it handles multi-row tables: Summarizes vehicles and casualties into binary presence/absence flags (e.g., Motorcycle_involved = True, YoungDriver(16-25) = True).
+
+The "Shopping Basket" Analogy: It treats every single collision like a customer grocery receipt. Instead of recording that the average age was 22, it marks down discrete items that "were in the cart" (e.g., Weather=Rain, Speed=30mph, Severity=Serious).
+
+Best used for: Unsupervised pattern mining algorithms like Apriori or FP-Growth, which only understand whether items co-occur (True or False).
+
+Summary of the Confusion:
+df_merged summarizes data into math and statistics (averages, totals).
+
+basket (Code 1) summarizes data into discrete categorical items (presence/absence flags) so algorithms like Apriori can read it. You cannot run Apriori directly on df_merged without this specific transaction-basket transformation.
+
+
+=============================================================================================
+Where the 65 come from
+Original column (collisions)	Basket columns it creates	Count
+collision_severity	Severity=Fatal / Serious / Slight	3
+speed_limit	Speed=20 / 30 / 40 / 50 / 60 / 70mph	6
+light_conditions	Light=Daylight / Dark_streetlit / Dark_unlit	3
+weather_conditions	Weather=Fine / Rain / Snow / HighWind / Fog	5
+road_surface_conditions	Surface=Dry / Wet / Snow_Ice / Flood	4
+urban_or_rural_area	Area=Urban / Rural	2
+road_type	RoadType=Single / Dual / Roundabout / OneWay / SlipRoad	5
+junction_detail	Junction=None	1
+first_road_class	RoadClass=A / B / C / Unclassified / Motorway / A(M)	6
+time	Time=Night / MorningPeak / Midday / EveningPeak / LateEvening	5
+day_of_week	Day=Weekday / Weekend	2
+date	Season=Winter / Spring / Summer / Autumn	4
+number_of_vehicles	Vehicles=1 / 2 / 3+	3
+number_of_casualties	Casualties=1 / 2 / 3+	3
+Subtotal		52
+Original column	Basket columns it creates	Count
+Vehicles vehicle_type	Motorcycle, Cycle, HGV, Bus, Van involved	5
+Vehicles age_band_of_driver	YoungDriver(16-25), OlderDriver(66+)	2
+Vehicles skidding_and_overturning, vehicle_leaving_carriageway, hit_object_off_carriageway	Skid_or_Overturn, LeftCarriageway, HitObjectOffRoad	3
+Casualties casualty_class	Pedestrian_casualty	1
+Casualties age_band_of_casualty	Child_casualty, Elderly_casualty	2
+Subtotal		13
+
+52 + 13 = 65. This matches the 65 lines printed in your own support list.
